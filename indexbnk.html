@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バンコクの旅 2026 🇹🇭</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --purple:       #4A1580;
+            --purple-mid:   #7B2FBE;
+            --purple-light: #EDE0FF;
+            --gold:         #D4AF37;
+            --gold-light:   #FDF5D3;
+            --emerald:      #00796B;
+            --emerald-light:#B2DFDB;
+            --bg:           #FBF7FF;
+            --text:         #1A0A2E;
+            --text-light:   #6B5B8A;
+            --shadow:       0 4px 20px rgba(74,21,128,0.12);
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: linear-gradient(135deg, #1A0040 0%, #4A1580 55%, #7B2FBE 100%);
+            color: white;
+            padding: 48px 20px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 44px;
+            background: var(--bg);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+        .header-flag { font-size: 3.2rem; display: block; margin-bottom: 8px; }
+        .header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.06em; }
+        .header-date { font-size: 0.92rem; margin-top: 6px; color: var(--gold-light); opacity: 0.95; }
+        .header-badges { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .header-badge {
+            display: inline-block;
+            background: rgba(212,175,55,0.18);
+            border: 1px solid rgba(212,175,55,0.45);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.82rem;
+            color: var(--gold-light);
+        }
+
+        /* ===== Weather ===== */
+        .weather-card {
+            background: white;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin: -22px 16px 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+        .weather-top { display: flex; align-items: center; gap: 14px; }
+        .weather-icon { font-size: 2.8rem; }
+        .weather-label { font-size: 0.72rem; color: var(--text-light); margin-bottom: 2px; }
+        .weather-temp { font-size: 1.6rem; font-weight: 700; color: var(--purple); }
+        .weather-desc { font-size: 0.82rem; color: var(--text-light); }
+        .weather-advice {
+            margin-top: 10px;
+            background: var(--purple-light);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: var(--purple);
+        }
+
+        /* ===== Container ===== */
+        .container { max-width: 600px; margin: 0 auto; padding: 0 16px 80px; }
+        .section { margin-bottom: 26px; }
+        .section-title {
+            font-size: 1rem; font-weight: 700;
+            color: var(--purple);
+            border-left: 4px solid var(--gold);
+            padding-left: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== Info Card ===== */
+        .info-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .info-row {
+            display: flex; gap: 12px;
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--purple-light);
+            font-size: 0.88rem;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-light); min-width: 72px; flex-shrink: 0; }
+        .info-value { font-weight: 500; }
+
+        /* ===== Status Badges ===== */
+        .status-badge {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 2px 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .badge-confirmed { background: #E8F5E9; color: #2E7D32; }
+        .badge-undecided { background: #FFF8E1; color: #E65100; }
+        .badge-optional  { background: #E3F2FD; color: #1565C0; }
+        .badge-shopping  { background: var(--gold-light); color: #7A6000; }
+
+        .legend-wrap {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow);
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+
+        /* ===== Tabs ===== */
+        .tab-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 14px;
+            background: white;
+            border-radius: 16px;
+            padding: 6px;
+            box-shadow: var(--shadow);
+        }
+        .tab-btn {
+            border: none; background: transparent;
+            border-radius: 10px; padding: 8px 2px;
+            cursor: pointer; font-family: inherit;
+            font-size: 0.7rem; color: var(--text-light);
+            transition: all 0.2s; text-align: center; line-height: 1.3;
+        }
+        .tab-btn .dn { font-size: 1rem; font-weight: 700; display: block; }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--purple), var(--purple-mid));
+            color: white; font-weight: 700;
+            box-shadow: 0 2px 8px rgba(74,21,128,0.4);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 26px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 9px; top: 6px; bottom: 6px; width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--purple-light));
+            border-radius: 2px;
+        }
+        .tl-item { position: relative; margin-bottom: 14px; }
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -21px; top: 13px;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--gold);
+        }
+        .tl-card {
+            background: white; border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 10px rgba(74,21,128,0.08);
+        }
+        .tl-time { font-size: 0.73rem; color: var(--purple-mid); font-weight: 700; margin-bottom: 4px; }
+        .tl-title { font-size: 0.94rem; font-weight: 700; margin-bottom: 4px; }
+        .tl-desc { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+        .map-btn {
+            display: inline-flex; align-items: center; gap: 4px;
+            margin-top: 8px; padding: 4px 10px;
+            background: var(--purple-light); border-radius: 20px;
+            text-decoration: none; font-size: 0.73rem;
+            color: var(--purple); font-weight: 500;
+        }
+
+        /* ===== Business Hours ===== */
+        .hours-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--gold);
+        }
+        .hours-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--purple-light);
+            font-size: 0.85rem;
+        }
+        .hours-row:last-child { border-bottom: none; }
+        .hours-name { font-weight: 500; }
+        .hours-time { color: var(--purple-mid); font-weight: 700; font-size: 0.8rem; white-space: nowrap; margin-left: 8px; }
+
+        /* ===== Footer ===== */
+        .footer {
+            padding: 24px 16px;
+            font-size: 0.78rem; color: var(--text-light);
+            border-top: 1px solid var(--purple-light);
+            max-width: 600px; margin: 0 auto;
+        }
+        .footer-hotel {
+            background: var(--purple-light);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .footer-hotel-title { font-weight: 700; color: var(--purple); margin-bottom: 6px; font-size: 0.88rem; }
+        .footer-hotel-body { line-height: 1.8; }
+        .footer-center { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="header-flag">🇹🇭</span>
+    <h1>バンコクの旅 2026</h1>
+    <div class="header-date">2026年6月6日（土）〜 6月10日（水）　4泊5日</div>
+    <div class="header-badges">
+        <span class="header-badge">👥 2名</span>
+        <span class="header-badge">✈️ 飛行機</span>
+        <span class="header-badge">🚇 MRT</span>
+        <span class="header-badge">🚕 タクシー</span>
+        <span class="header-badge">🛺 バイクタクシー</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Weather -->
+    <div class="weather-card">
+        <div class="weather-top">
+            <div class="weather-icon" id="w-icon">⏳</div>
+            <div>
+                <div class="weather-label">📍 バンコクの現在の天気</div>
+                <div class="weather-temp" id="w-temp">取得中...</div>
+                <div class="weather-desc" id="w-desc"></div>
+            </div>
+        </div>
+        <div class="weather-advice" id="w-advice"></div>
+    </div>
+
+    <!-- 概要 -->
+    <div class="section">
+        <div class="section-title">📋 旅行概要</div>
+        <div class="info-card">
+            <div class="info-row"><span class="info-label">旅行先</span><span class="info-value">タイ・バンコク（海外旅行）</span></div>
+            <div class="info-row"><span class="info-label">日程</span><span class="info-value">2026年6月6日〜10日（4泊5日）</span></div>
+            <div class="info-row"><span class="info-label">人数</span><span class="info-value">2名</span></div>
+            <div class="info-row"><span class="info-label">宿泊先</span><span class="info-value">Galleria10 HOTEL BANGKOK</span></div>
+            <div class="info-row"><span class="info-label">交通手段</span><span class="info-value">飛行機・MRT・タクシー・バイクタクシー</span></div>
+        </div>
+    </div>
+
+    <!-- Status Legend -->
+    <div class="section">
+        <div class="section-title">🏷 ステータス凡例</div>
+        <div class="legend-wrap">
+            <span class="status-badge badge-confirmed">✅ 確定</span>
+            <span class="status-badge badge-undecided">❓ 未定</span>
+            <span class="status-badge badge-optional">🔖 任意</span>
+            <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+        </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="section">
+        <div class="section-title">🗓 スケジュール</div>
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="showTab(0)"><span class="dn">Day1</span>6/6(土)</button>
+            <button class="tab-btn" onclick="showTab(1)"><span class="dn">Day2</span>6/7(日)</button>
+            <button class="tab-btn" onclick="showTab(2)"><span class="dn">Day3</span>6/8(月)</button>
+            <button class="tab-btn" onclick="showTab(3)"><span class="dn">Day4</span>6/9(火)</button>
+            <button class="tab-btn" onclick="showTab(4)"><span class="dn">Day5</span>6/10(水)</button>
+        </div>
+
+        <!-- Day1 -->
+        <div class="tab-content active" id="tab-0">
+            <div class="timeline">
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">12:25</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">✈️ 大阪 出発 → バンコク ドンムアン空港</div>
+                    <div class="tl-desc">機内食なし　※空港または機内で食事を準備してください</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">16:25</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🛬 ドンムアン空港 着</div>
+                    <div class="tl-desc">入国審査 → MRTでスクンビットへ（手荷物のみ）</div>
+                    <a href="https://maps.google.com/?q=Don+Mueang+International+Airport" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">18:00 頃</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🏨 Galleria10 HOTEL チェックイン</div>
+                    <a href="https://maps.google.com/?q=Galleria10+Hotel+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">19:30</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">🚂 シーナカリン鉄道市場</div>
+                    <div class="tl-desc">タクシー移動 / 閉場 17:00</div>
+                    <a href="https://maps.google.com/?q=Serinaka+Train+Night+Market+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">23:00</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🏨 ホテル帰宅</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">深夜</div>
+                    <span class="status-badge badge-optional">🔖 任意</span>
+                    <div class="tl-title">🎶 SOIRCA クラブ</div>
+                    <div class="tl-desc">タクシー約15分 / 体力次第で</div>
+                    <a href="https://maps.google.com/?q=SOIRCA+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Day2 -->
+        <div class="tab-content" id="tab-1">
+            <div class="timeline">
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">〜12:00</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">😴 起床</div>
+                    <div class="tl-desc">前夜のSOIRCA次第</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午前中</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">🧴 チムリム プロンポン店</div>
+                    <div class="tl-desc">SOI41近く / 営業9:00〜17:00 / 石鹸・ボディタオル</div>
+                    <a href="https://maps.google.com/?q=Chimlim+Phromphong+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">昼頃</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">🍽 ランチ</div>
+                    <div class="tl-desc">プロンポン〜チットロム周辺</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午後</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">👜 The Market Bangkok Mフロア</div>
+                    <div class="tl-desc">チットロム駅近 / カバンのセール / 営業10:00〜21:00</div>
+                    <a href="https://maps.google.com/?q=The+Market+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午後</div>
+                    <span class="status-badge badge-optional">🔖 任意</span>
+                    <div class="tl-title">💆 お尻のマッサージ</div>
+                    <div class="tl-desc">アソーク駅 徒歩圏 / 予約なし</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">夕方</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">🍽 夕飯</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">夕方（〜19:00）</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">🏪 バンスージャンクション</div>
+                    <div class="tl-desc">〜19:00までに入場 / 日曜営業 要確認</div>
+                    <a href="https://maps.google.com/?q=Bang+Sue+Junction+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">夜</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">🛒 サンデーマーケット（チャトゥチャック）</div>
+                    <div class="tl-desc">土日のみ 9:00〜18:00</div>
+                    <a href="https://maps.google.com/?q=Chatuchak+Weekend+Market+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Day3 -->
+        <div class="tab-content" id="tab-2">
+            <div class="timeline">
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">朝</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">🥐 朝食　近場の屋台で買い出し</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午前</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🦶 モク先生 足つぼ</div>
+                    <div class="tl-desc">プロンポン〜アソーク近く / バイクタクシー / 予約なし</div>
+                    <a href="https://maps.google.com/?q=Moku+Foot+Massage+Asok+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">昼頃</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">🍽 ランチ</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午後</div>
+                    <span class="status-badge badge-optional">🔖 任意</span>
+                    <div class="tl-title">💆 チューリップマッサージ トンロー</div>
+                    <div class="tl-desc">予約なし / 時間に余裕があれば</div>
+                    <a href="https://maps.google.com/?q=Tulip+Massage+Thonglor+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">夕方</div>
+                    <span class="status-badge badge-undecided">❓ 未定</span>
+                    <div class="tl-title">🍽 夕飯</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">夜</div>
+                    <span class="status-badge badge-shopping">🛍 仕入・買物</span>
+                    <div class="tl-title">🦁 ドンキモール トンロー　お土産購入</div>
+                    <div class="tl-desc">ロールオンコロン 必須！/ 深夜まで営業</div>
+                    <a href="https://maps.google.com/?q=Don+Don+Donki+Thonglor+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Day4 -->
+        <div class="tab-content" id="tab-3">
+            <div class="timeline">
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">朝</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">☀️ ゆっくり起床・荷造り</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午前</div>
+                    <span class="status-badge badge-optional">🔖 任意</span>
+                    <div class="tl-title">🛒 買い忘れ補完</div>
+                    <div class="tl-desc">必要なら</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">12:00</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🏨 チェックアウト</div>
+                    <div class="tl-desc">ターミナル21に荷物を預ける</div>
+                    <a href="https://maps.google.com/?q=Terminal+21+Bangkok" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">午後</div>
+                    <span class="status-badge badge-optional">🔖 任意</span>
+                    <div class="tl-title">🏬 ターミナル21周辺で自由行動</div>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">22:30</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🚇 MRTスクンビット駅 出発 → ドンムアン空港へ</div>
+                    <div class="tl-desc">フライト1:15発に余裕で間に合う</div>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- Day5 -->
+        <div class="tab-content" id="tab-4">
+            <div class="timeline">
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">1:15</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">✈️ ドンムアン空港 発</div>
+                    <a href="https://maps.google.com/?q=Don+Mueang+International+Airport" target="_blank" class="map-btn">📍 地図を開く</a>
+                </div></div>
+                <div class="tl-item"><div class="tl-card">
+                    <div class="tl-time">9:10</div>
+                    <span class="status-badge badge-confirmed">✅ 確定</span>
+                    <div class="tl-title">🛬 関西空港 着</div>
+                    <div class="tl-desc">おつかれさまでした！お土産配布タイム 🎁</div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Business Hours -->
+    <div class="section">
+        <div class="section-title">⏰ 営業時間メモ</div>
+        <div class="hours-card">
+            <div class="hours-row">
+                <span class="hours-name">🧴 チムリム</span>
+                <span class="hours-time">9:00〜17:00</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-name">👜 The Market Bangkok</span>
+                <span class="hours-time">10:00〜21:00</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-name">🛒 サンデーマーケット</span>
+                <span class="hours-time">土日のみ 9:00〜18:00</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-name">🏪 バンスージャンクション</span>
+                <span class="hours-time">〜19:00 入場締切</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-name">🚇 空港へ出発（MRT）</span>
+                <span class="hours-time">22:30 スクンビット駅発</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-hotel">
+        <div class="footer-hotel-title">🏨 緊急連絡先 — Galleria10 HOTEL BANGKOK</div>
+        <div class="footer-hotel-body">
+            25 Sukhumvit Soi 10, Khlong Toei, Bangkok 10110<br>
+            Tel: +66 2-254-4254
+        </div>
+    </div>
+    <div class="footer-center">🇹🇭 楽しいバンコク旅行を！　バンコクの旅 2026</div>
+</div>
+
+<script>
+// ===== Tab =====
+function showTab(i) {
+    document.querySelectorAll('.tab-content').forEach((el, j) => el.classList.toggle('active', i === j));
+    document.querySelectorAll('.tab-btn').forEach((el, j) => el.classList.toggle('active', i === j));
+}
+
+// ===== Weather =====
+const WMO = {
+    0:  { l:'快晴',           i:'☀️' },
+    1:  { l:'晴れ',           i:'🌤' },
+    2:  { l:'一部曇り',       i:'⛅' },
+    3:  { l:'曇り',           i:'☁️' },
+    45: { l:'霧',             i:'🌫' },
+    48: { l:'霧',             i:'🌫' },
+    51: { l:'霧雨',           i:'🌦' },
+    53: { l:'霧雨',           i:'🌦' },
+    55: { l:'霧雨',           i:'🌦' },
+    61: { l:'雨',             i:'🌧' },
+    63: { l:'雨',             i:'🌧' },
+    65: { l:'大雨',           i:'🌧' },
+    80: { l:'にわか雨',       i:'🌦' },
+    81: { l:'にわか雨',       i:'🌦' },
+    82: { l:'激しいにわか雨', i:'⛈' },
+    95: { l:'雷雨',           i:'⛈' },
+    96: { l:'雷雨',           i:'⛈' },
+    99: { l:'激しい雷雨',     i:'⛈' },
+};
+
+function weatherAdvice(temp, code) {
+    if (code >= 80) return '⛈ スコールの可能性大！折りたたみ傘・カッパ必携。バンコクの雨は突然やってきます。';
+    if (code >= 61) return '☂️ 雨が降っています。折りたたみ傘・防水バッグを持参してください。';
+    if (code >= 51) return '🌂 霧雨があります。傘を用意しておくと安心。';
+    if (temp >= 36) return '🥵 危険な暑さ！外出は最小限に。水分・塩分補給を怠らず、熱中症に最大限の注意を。';
+    if (temp >= 33) return '🌡 猛烈な暑さ！こまめな水分補給と日陰での休憩を。帽子・日焼け止め必須。';
+    if (temp >= 30) return '☀️ 高温多湿の典型的バンコク気候。水分補給をこまめに。冷房との寒暖差にも注意。';
+    return '🌤 比較的過ごしやすい気候。紫外線対策は忘れずに。';
+}
+
+(async () => {
+    try {
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=13.7563&longitude=100.5018&current=temperature_2m,weathercode,windspeed_10m,relative_humidity_2m&timezone=Asia%2FBangkok');
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        const temp = Math.round(d.current.temperature_2m);
+        const code = d.current.weathercode;
+        const wind = Math.round(d.current.windspeed_10m);
+        const humidity = d.current.relative_humidity_2m;
+        const w = WMO[code] || { l: '不明', i: '🌡️' };
+        document.getElementById('w-icon').textContent = w.i;
+        document.getElementById('w-temp').textContent = `${temp}°C　${w.l}`;
+        document.getElementById('w-desc').textContent = `💨 風速 ${wind} km/h　💧 湿度 ${humidity}%`;
+        document.getElementById('w-advice').textContent = weatherAdvice(temp, code);
+    } catch {
+        document.getElementById('w-icon').textContent = '🇹🇭';
+        document.getElementById('w-temp').textContent = 'バンコクの天気';
+        document.getElementById('w-desc').textContent = '取得できませんでした';
+        document.getElementById('w-advice').textContent = '📱 天気アプリで「バンコク」を検索してご確認ください';
+    }
+})();
+</script>
+</body>
+</html>
